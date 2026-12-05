@@ -26,7 +26,6 @@
   ];
 
   security.rtkit.enable = true;
-  services.pipewire.jack.enable = true;
 
   services.libinput.enable = true;
 
