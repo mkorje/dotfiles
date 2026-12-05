@@ -63,8 +63,6 @@ in
   services.frigate.settings.ui = {
     timezone = "Australia/Melbourne";
     time_format = "12hour";
-    date_style = "long";
-    time_style = "medium";
   };
 
   services.frigate.settings.motion.enabled = true;
@@ -82,10 +80,14 @@ in
     };
   };
 
-  services.frigate.settings.genai = {
+  services.frigate.settings.genai.default = {
     provider = "ollama";
     base_url = "http://localhost:11434";
     model = "gemma3:4b";
+    roles = [
+      "descriptions"
+      "chat"
+    ];
   };
   services.frigate.settings.objects.genai = {
     enabled = true;
