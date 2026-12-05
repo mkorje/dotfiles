@@ -1,0 +1,13 @@
+--- a/frigate/genai/plugins/ollama.py
++++ b/frigate/genai/plugins/ollama.py
+@@ -288,6 +288,10 @@
+             self.genai_config.provider_options.get("options", {}).get("num_ctx", 4096)
+         )
+ 
++    def estimate_image_tokens(self, width: int, height: int) -> float:
++        """Estimate prompt tokens consumed by a single image."""
++        return (width * height) / 240
++
+     def _build_request_params(
+         self,
+         messages: list[dict[str, Any]],

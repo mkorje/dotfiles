@@ -1,0 +1,155 @@
+--- a/frigate/api/app.py
++++ b/frigate/api/app.py
+@@ -1131,76 +1131,95 @@
+ ):
+     """Get logs for the requested service (frigate/nginx/go2rtc)"""
+ 
+-    def download_logs(service_location: str):
+-        try:
+-            file = open(service_location)
+-            contents = file.read()
+-            file.close()
+-            return JSONResponse(jsonable_encoder(contents))
+-        except FileNotFoundError as e:
+-            logger.error(e)
+-            return JSONResponse(
+-                content={"success": False, "message": "Could not find log file"},
+-                status_code=500,
+-            )
+-
+-    async def stream_logs(file_path: str):
+-        """Asynchronously stream log lines."""
+-        buffer = ""
+-        try:
+-            async with aiofiles.open(file_path) as file:
+-                await file.seek(0, 2)
+-                while True:
+-                    line = await file.readline()
+-                    if line:
+-                        buffer += line
+-                        # Process logs only when there are enough lines in the buffer
+-                        if "\n" in buffer:
+-                            _, processed_lines = process_logs(buffer, service)
+-                            buffer = ""
+-                            for processed_line in processed_lines:
+-                                yield f"{processed_line}\n"
+-                    else:
+-                        await asyncio.sleep(0.1)
+-        except FileNotFoundError:
+-            yield "Log file not found.\n"
+-
+-    log_locations = {
+-        "frigate": "/dev/shm/logs/frigate/current",
+-        "go2rtc": "/dev/shm/logs/go2rtc/current",
+-        "nginx": "/dev/shm/logs/nginx/current",
+-    }
+-    service_location = log_locations.get(service)
++    unit = {
++        "frigate": "frigate.service",
++        "go2rtc": "go2rtc.service",
++        "nginx": "nginx.service",
++    }.get(service)
+ 
+-    if not service_location:
++    if not unit:
+         return JSONResponse(
+             content={"success": False, "message": "Not a valid service"},
+             status_code=404,
+         )
+ 
+-    if download:
+-        return download_logs(service_location)
+-
+-    if stream:
+-        return StreamingResponse(stream_logs(service_location), media_type="text/plain")
++    journalctl = [
++        "@journalctl@",
++        f"--unit={unit}",
++        "--output=json",
++        "--output-fields=MESSAGE",
++        "--no-pager",
++    ]
+ 
+-    # For full logs initially
+-    try:
+-        async with aiofiles.open(service_location) as file:
+-            contents = await file.read()
++    def format_entry(raw: bytes) -> str | None:
++        try:
++            entry = json.loads(raw)
++        except ValueError:
++            return None
++        message = entry.get("MESSAGE")
++        if message is None:
++            return None
++        if isinstance(message, list):
++            message = bytes(message).decode("utf-8", "replace")
++        timestamp = datetime.fromtimestamp(
++            int(entry["__REALTIME_TIMESTAMP"]) / 1_000_000
++        )
++        return f"{timestamp}  {message}"
+ 
+-        total_lines, log_lines = process_logs(contents, service, start, end)
+-        return JSONResponse(
+-            content={"totalLines": total_lines, "lines": log_lines},
+-            status_code=200,
++    async def read_journal() -> str | None:
++        proc = await asyncio.create_subprocess_exec(
++            *journalctl,
++            "--lines=10000",
++            stdout=asyncio.subprocess.PIPE,
++            stderr=asyncio.subprocess.PIPE,
+         )
+-    except FileNotFoundError as e:
+-        logger.error(e)
++        stdout, stderr = await proc.communicate()
++        if proc.returncode != 0:
++            logger.error(f"journalctl failed: {stderr.decode().strip()}")
++            return None
++        lines = (format_entry(raw) for raw in stdout.splitlines())
++        return "\n".join(line for line in lines if line is not None)
++
++    async def stream_logs():
++        proc = await asyncio.create_subprocess_exec(
++            *journalctl,
++            "--follow",
++            "--lines=0",
++            stdout=asyncio.subprocess.PIPE,
++            stderr=asyncio.subprocess.DEVNULL,
++        )
++        try:
++            while raw := await proc.stdout.readline():
++                line = format_entry(raw)
++                if line is None:
++                    continue
++                _, processed_lines = process_logs(line, service)
++                for processed_line in processed_lines:
++                    yield f"{processed_line}\n"
++        finally:
++            if proc.returncode is None:
++                proc.kill()
++                await proc.wait()
++
++    if stream:
++        return StreamingResponse(stream_logs(), media_type="text/plain")
++
++    contents = await read_journal()
++    if contents is None:
+         return JSONResponse(
+-            content={"success": False, "message": "Could not find log file"},
++            content={"success": False, "message": "Could not read journal"},
+             status_code=500,
+         )
+ 
++    if download:
++        return JSONResponse(jsonable_encoder(contents))
++
++    total_lines, log_lines = process_logs(contents, service, start, end)
++    return JSONResponse(
++        content={"totalLines": total_lines, "lines": log_lines},
++        status_code=200,
++    )
++
+ 
+ @router.post("/restart", dependencies=[Depends(require_role(["admin"]))])
+ def restart():
