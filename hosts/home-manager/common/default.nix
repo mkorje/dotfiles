@@ -90,6 +90,8 @@
 
     simplex-chat-desktop
 
+    gramps
+
     # insecure
     # cinny-desktop
   ];
