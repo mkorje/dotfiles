@@ -21,6 +21,7 @@
 
     ./email.nix
     ./browsers.nix
+    ./printing.nix
 
     ./science.nix
   ];
