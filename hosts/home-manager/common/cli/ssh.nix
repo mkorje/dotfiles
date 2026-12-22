@@ -50,6 +50,12 @@ in
         IdentityFile = "~/.ssh/id_ed25519_sk_rk_nixos";
       };
 
+      "compute-meness" = {
+        User = "compute-scheduler";
+        HostName = "172.16.1.100";
+        IdentityFile = "~/.ssh/id_ed25519_sk_rk_compute";
+      };
+
       "laima" = {
         User = "admin";
         HostName = "5.223.68.149";

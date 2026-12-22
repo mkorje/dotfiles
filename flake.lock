@@ -49,6 +49,26 @@
         "type": "github"
       }
     },
+    "compute": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798083977,
+        "narHash": "sha256-6evFrYr/JzOkrfNUWBtIi7cJYyHJvtyEFqutKHMQt38=",
+        "owner": "mkorje",
+        "repo": "compute",
+        "rev": "bcd20d7749b0eb7c55765f4b90dc91ea0eea7e52",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mkorje",
+        "repo": "compute",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1789760033,
@@ -312,6 +332,7 @@
     "root": {
       "inputs": {
         "catppuccin": "catppuccin",
+        "compute": "compute",
         "direnv-instant": "direnv-instant",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",

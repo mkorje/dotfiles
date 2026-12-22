@@ -25,6 +25,16 @@
     }
   ];
 
+  services.ssh-tpm-agent.enable = true;
+
+  programs.ssh.settings."compute-meness" = {
+    IdentityAgent = "\${XDG_RUNTIME_DIR}/ssh-tpm-agent.sock";
+    IdentityFile = lib.mkForce [
+      "~/.ssh/id_ecdsa_tpm_compute.pub"
+      "~/.ssh/id_ed25519_sk_rk_compute"
+    ];
+  };
+
   wayland.windowManager.hyprland.settings.on = {
     _args = [
       "hyprland.start"

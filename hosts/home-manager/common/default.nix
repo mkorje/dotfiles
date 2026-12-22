@@ -10,6 +10,7 @@
     inputs.catppuccin.homeModules.catppuccin
     inputs.self.homeModules.protonmail-bridge
     inputs.self.homeModules.unimelb
+    inputs.compute.homeModules.default
 
     ./cli
     ./code
@@ -54,6 +55,11 @@
         }
       ];
     };
+  };
+
+  programs.compute = {
+    enable = true;
+    scheduler = "compute-meness";
   };
 
   # very nice music player

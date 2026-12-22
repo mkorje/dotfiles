@@ -1,9 +1,10 @@
 { config, ... }:
 
 {
-  imports = [
-    ./ssh.nix
-  ];
+  services.openssh = {
+    enable = true;
+    settings.AllowUsers = [ "admin" ];
+  };
 
   sops.secrets."users/admin/hashedPassword".neededForUsers = true;
   users.groups."admin" = { };

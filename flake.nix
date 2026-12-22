@@ -62,6 +62,11 @@
       url = "github:JPyke3/hytale-launcher-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    compute = {
+      url = "github:mkorje/compute";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

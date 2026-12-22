@@ -23,6 +23,7 @@ yubikey serials
 | ykb-fido-ssh:git-sign | 2024-03-08 | `sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIKlgP5z70ru2goxTGh3xNKytLGgdyaKbMHW8MICrIGdiAAAADHNzaDpnaXQtc2lnbg== ssh:git-sign` |
 | yka-fido-ssh:typst | 2025-08-04 | `sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIK7zLWr+QDJoBzSMGxT2NO4tgkwXF+0+a55bkLRjDsAwAAAACXNzaDp0eXBzdA== ssh:typst` |
 | yka-fido-ssh:magma | 2025-09-10 | `sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIGCA1ZSKoUeNg2nP2GkWJfbvjL9Bf2muXJDu2WGc2w+YAAAACXNzaDptYWdtYQ== ssh:magma` |
+| yka-fido-ssh:compute | 2026-12-22 | `sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIPVftKGc+AVYsJYliE/kJRi/3iGNtxkaynqbt5irPRIyAAAAC3NzaDpjb21wdXRl ssh:compute` |
 
 ### FIDO2 Resident Keys (for ssh)
 

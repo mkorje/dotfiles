@@ -2,7 +2,9 @@
   imports = [
     ./hardware.nix
     ./frigate.nix
+    ./compute.nix
     ../common
+    ../common/compute.nix
     ../common/secureboot.nix
     ../common/acme.nix
     ../common/server

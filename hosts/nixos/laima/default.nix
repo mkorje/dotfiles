@@ -3,6 +3,7 @@
     ./hardware.nix
     ./website.nix
     ../common
+    ../common/compute.nix
     ../common/server
     ../common/nginx.nix
     ../common/acme.nix
