@@ -23,6 +23,9 @@
   security.tpm2.enable = true;
   users.users.mkorje.extraGroups = [ "tss" ];
 
+  security.pam.services.hyprlock = { };
+  hardware.openrazer.devicesOffOnScreensaver = false;
+
   nvidia.enable = true;
   nvidia.cuda = true;
 
