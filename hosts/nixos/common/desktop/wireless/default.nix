@@ -1,14 +1,21 @@
 { config, lib, ... }:
 
 {
-  networking.wireless.iwd = {
+  networking.wireless = {
     enable = true;
-    settings = {
-      General = {
-        AddressRandomization = "network";
-      };
-    };
+    userControlled = true;
+    secretsFile = config.sops.templates."wireless-secrets".path;
+    extraConfigFiles = [ config.sops.templates."wireless.conf".path ];
+    extraConfig = ''
+      mac_addr=1
+      preassoc_mac_addr=1
+      rand_addr_lifetime=86400
+    '';
   };
+  systemd.services.wpa_supplicant.serviceConfig.BindReadOnlyPaths = [
+    "${config.services.userborn.passwordFilesLocation}/group"
+  ];
+  users.users."mkorje".extraGroups = [ "wpa_supplicant" ];
 
   services.mullvad-vpn.enable = lib.mkForce false;
   services.tailscale.enable = lib.mkForce true;
@@ -20,37 +27,55 @@
   networking.search = lib.mkForce [ "zebroid-wyvern.ts.net" ];
 
   sops.secrets = {
+    # $ printf %s 'passphrase' | basenc --base16 -w0
     "networking/wireless/Aether/passphrase".sopsFile = ./secrets.yaml;
     "networking/wireless/TeamSAM/passphrase".sopsFile = ./secrets.yaml;
     "networking/wireless/eduroam/identity".sopsFile = ./secrets.yaml;
     "networking/wireless/eduroam/password".sopsFile = ./secrets.yaml;
   };
 
-  # https://man.archlinux.org/man/iwd.network.5
   sops.templates = {
-    "Aether.psk".content = ''
-      [Security]
-      Passphrase=${config.sops.placeholder."networking/wireless/Aether/passphrase"}
-    '';
+    "wireless-secrets" = {
+      owner = "wpa_supplicant";
+      restartUnits = [ "wpa_supplicant.service" ];
+      content = ''
+        TeamSAM=${config.sops.placeholder."networking/wireless/TeamSAM/passphrase"}
+        eduroam=${config.sops.placeholder."networking/wireless/eduroam/password"}
+      '';
+    };
 
-    "TeamSAM.psk".content = ''
-      [Security]
-      Passphrase=${config.sops.placeholder."networking/wireless/TeamSAM/passphrase"}
-    '';
-
-    "eduroam.8021x".content = ''
-      [Security]
-      EAP-Method=PEAP
-      EAP-Identity=anonymous@student.unimelb.edu.au
-      EAP-PEAP-Phase2-Method=MSCHAPV2
-      EAP-PEAP-Phase2-Identity=${config.sops.placeholder."networking/wireless/eduroam/identity"}
-      EAP-PEAP-Phase2-Password=${config.sops.placeholder."networking/wireless/eduroam/password"}
-    '';
+    "wireless.conf" = {
+      owner = "wpa_supplicant";
+      restartUnits = [ "wpa_supplicant.service" ];
+      content = ''
+        network={
+          ssid="Aether"
+          key_mgmt=SAE FT-SAE
+          sae_password=${config.sops.placeholder."networking/wireless/Aether/passphrase"}
+          priority=1
+        }
+        network={
+          ssid="TeamSAM"
+          key_mgmt=SAE FT-SAE WPA-PSK FT-PSK
+          psk=ext:TeamSAM
+          sae_password="${config.sops.placeholder."networking/wireless/TeamSAM/passphrase"}"
+          priority=1
+        }
+        network={
+          ssid="TeamSAM"
+          key_mgmt=WPA-PSK FT-PSK
+          psk=ext:TeamSAM
+        }
+        network={
+          ssid="eduroam"
+          key_mgmt=WPA-EAP WPA-EAP-SHA256
+          eap=PEAP
+          anonymous_identity="anonymous@student.unimelb.edu.au"
+          identity="${config.sops.placeholder."networking/wireless/eduroam/identity"}"
+          password=ext:eduroam
+          phase2="auth=MSCHAPV2"
+        }
+      '';
+    };
   };
-
-  systemd.services.iwd.preStart = ''
-    ln -sf ${config.sops.templates."Aether.psk".path} /var/lib/iwd/Aether.psk
-    ln -sf ${config.sops.templates."TeamSAM.psk".path} /var/lib/iwd/TeamSAM.psk
-    ln -sf ${config.sops.templates."eduroam.8021x".path} /var/lib/iwd/eduroam.8021x
-  '';
 }
