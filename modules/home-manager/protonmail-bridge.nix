@@ -18,9 +18,7 @@ in
             server = "imap://${lib.escapeURL config.userName}@${config.imap.host}";
           in
           {
-            options.flavor = mkOption {
-              type = types.enum [ "protonmail-bridge" ];
-            };
+            options.flavor = mkOption { type = types.enum [ "protonmail-bridge" ]; };
 
             config = mkIf (config.flavor == "protonmail-bridge") {
               userName = mkDefault config.address;

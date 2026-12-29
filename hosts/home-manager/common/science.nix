@@ -11,12 +11,8 @@
   ];
 
   # remove with zotero 11
-  allowedUnfreePackages = [
-    "firefox-esr-140-bin-unwrapped"
-  ];
-  allowedInsecurePackages = [
-    "firefox-esr-140-bin-unwrapped"
-  ];
+  allowedUnfreePackages = [ "firefox-esr-140-bin-unwrapped" ];
+  allowedInsecurePackages = [ "firefox-esr-140-bin-unwrapped" ];
 
   # CAS
   programs.sagemath = {

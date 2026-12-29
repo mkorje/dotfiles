@@ -40,10 +40,7 @@ in
       __GLX_VENDOR_LIBRARY_NAME = "nvidia";
     };
 
-    allowedUnfreePackages = [
-      "nvidia-x11"
-    ]
-    ++ optionals (!cfg.headless) [ "nvidia-settings" ];
+    allowedUnfreePackages = [ "nvidia-x11" ] ++ optionals (!cfg.headless) [ "nvidia-settings" ];
 
     nixpkgs.config.cudaSupport = cfg.cuda;
     services.ollama.package = mkIf cfg.cuda pkgs.ollama-cuda;

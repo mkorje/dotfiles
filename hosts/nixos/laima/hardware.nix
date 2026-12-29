@@ -1,9 +1,7 @@
 { modulesPath, ... }:
 
 {
-  imports = [
-    (modulesPath + "/profiles/qemu-guest.nix")
-  ];
+  imports = [ (modulesPath + "/profiles/qemu-guest.nix") ];
 
   boot.initrd.availableKernelModules = [
     "ahci"
@@ -57,9 +55,7 @@
   fileSystems."/boot" = {
     device = "/dev/disk/by-label/boot";
     fsType = "vfat";
-    options = [
-      "umask=0077"
-    ];
+    options = [ "umask=0077" ];
   };
 
   swapDevices = [ { device = "/swap/swapfile"; } ];

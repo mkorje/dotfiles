@@ -18,9 +18,7 @@ in
             server = "imap://${lib.escapeURL config.userName}@${config.imap.host}";
           in
           {
-            options.flavor = mkOption {
-              type = types.enum [ "unimelb" ];
-            };
+            options.flavor = mkOption { type = types.enum [ "unimelb" ]; };
 
             config = mkIf (config.flavor == "unimelb") {
               userName = mkDefault config.address;

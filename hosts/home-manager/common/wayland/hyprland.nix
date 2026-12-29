@@ -114,7 +114,7 @@ in
               let
                 c = (x + 1) / 10;
               in
-              builtins.toString (x + 1 - (c * 10));
+              toString (x + 1 - (c * 10));
             workspace = toString (x + 1);
           in
           [

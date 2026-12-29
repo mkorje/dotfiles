@@ -23,9 +23,7 @@
   nix.daemonCPUSchedPolicy = "idle";
   nix.daemonIOSchedClass = "idle";
 
-  allowedUnfreePackages = [
-    "fxlinuxprint"
-  ];
+  allowedUnfreePackages = [ "fxlinuxprint" ];
 
   environment.systemPackages = with pkgs; [
     openrazer-daemon
@@ -71,17 +69,13 @@
   # scanimage -d "airscan:e0:EPSON ET-3800 Series" --resolution 600 -o FILE.pdf
   hardware.sane = {
     enable = true;
-    extraBackends = [
-      pkgs.sane-airscan
-    ];
+    extraBackends = [ pkgs.sane-airscan ];
     disabledDefaultBackends = [ "escl" ];
   };
 
   services.printing = {
     enable = true;
-    drivers = with pkgs; [
-      fxlinuxprint
-    ];
+    drivers = with pkgs; [ fxlinuxprint ];
   };
 
   environment.etc."samba/smb.conf".text = "";
@@ -106,9 +100,7 @@
 
   hardware.openrazer.enable = true;
 
-  services.udev.packages = [
-    pkgs.yubikey-personalization
-  ];
+  services.udev.packages = [ pkgs.yubikey-personalization ];
 
   services.pcscd.enable = true;
 

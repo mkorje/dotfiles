@@ -25,9 +25,7 @@ let
         {
           networking = { inherit hostName domain; };
           nixpkgs.hostPlatform = system;
-          nixpkgs.overlays = [
-            inputs.llm-agents.overlays.shared-nixpkgs
-          ];
+          nixpkgs.overlays = [ inputs.llm-agents.overlays.shared-nixpkgs ];
         }
       ];
     };

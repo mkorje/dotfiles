@@ -13,16 +13,11 @@
 
   # Only install the `hyprland-uwsm.desktop` session.
   services.displayManager.sessionPackages = lib.mkForce [
-    (pkgs.runCommand "hyprland-uwsm-session"
-      {
-        passthru.providedSessions = [ "hyprland-uwsm" ];
-      }
-      ''
-        mkdir -p "$out/share/wayland-sessions"
-        cp ${config.programs.hyprland.package}/share/wayland-sessions/hyprland-uwsm.desktop \
-          "$out/share/wayland-sessions/"
-      ''
-    )
+    (pkgs.runCommand "hyprland-uwsm-session" { passthru.providedSessions = [ "hyprland-uwsm" ]; } ''
+      mkdir -p "$out/share/wayland-sessions"
+      cp ${config.programs.hyprland.package}/share/wayland-sessions/hyprland-uwsm.desktop \
+        "$out/share/wayland-sessions/"
+    '')
   ];
 
   security.rtkit.enable = true;

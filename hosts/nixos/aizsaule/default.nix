@@ -1,7 +1,4 @@
-{
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -15,9 +12,7 @@
     ../../home-manager
   ];
 
-  environment.systemPackages = with pkgs; [
-    brightnessctl
-  ];
+  environment.systemPackages = with pkgs; [ brightnessctl ];
 
   systemd.network.networks."10-wan" = {
     matchConfig.Type = "wlan";

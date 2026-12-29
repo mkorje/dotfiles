@@ -69,9 +69,7 @@
   fileSystems."/boot" = {
     device = "/dev/disk/by-label/boot";
     fsType = "vfat";
-    options = [
-      "umask=0077"
-    ];
+    options = [ "umask=0077" ];
   };
 
   boot.initrd.supportedFilesystems.zfs = true;

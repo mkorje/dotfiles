@@ -1,8 +1,4 @@
-{
-  config,
-  pkgs,
-  ...
-}:
+{ config, pkgs, ... }:
 
 let
   user = "website-mkor-je";
@@ -138,9 +134,7 @@ in
 
   sops.secrets."website/hooks/deploy" = { };
   systemd.services.webhook.serviceConfig = {
-    LoadCredential = [
-      "${secretEnvVar}:${config.sops.secrets."website/hooks/deploy".path}"
-    ];
+    LoadCredential = [ "${secretEnvVar}:${config.sops.secrets."website/hooks/deploy".path}" ];
     NoNewPrivileges = true;
     ProtectSystem = "strict";
     ProtectHome = true;

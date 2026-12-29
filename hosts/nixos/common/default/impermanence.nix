@@ -1,7 +1,4 @@
-{
-  inputs,
-  ...
-}:
+{ inputs, ... }:
 
 {
   imports = [ inputs.impermanence.nixosModules.impermanence ];
@@ -13,8 +10,6 @@
       "/var/lib/systemd"
       "/var/log/journal"
     ];
-    files = [
-      "/etc/machine-id"
-    ];
+    files = [ "/etc/machine-id" ];
   };
 }
