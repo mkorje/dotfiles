@@ -11,6 +11,13 @@ let
   inherit (lib.generators) mkLuaInline;
   hyprctl = lib.getExe' osConfig.programs.hyprland.package "hyprctl";
   pidof = lib.getExe' pkgs.procps "pidof";
+  setHint =
+    name: value:
+    lib.concatStringsSep " " [
+      (lib.getExe' osConfig.systemd.package "busctl")
+      "call org.freedesktop.login1 /org/freedesktop/login1/session/auto"
+      "org.freedesktop.login1.Session Set${name}Hint b ${lib.boolToString value}"
+    ];
   away = pkgs.writeShellApplication {
     name = "away";
     runtimeInputs = [
@@ -96,6 +103,8 @@ in
     settings = {
       general = {
         lock_cmd = "${pidof} hyprlock || ${lib.getExe config.programs.hyprlock.package}";
+        on_lock_cmd = setHint "Locked" true;
+        on_unlock_cmd = setHint "Locked" false;
         inhibit_sleep = 0;
       };
       listener = [
@@ -105,6 +114,11 @@ in
           condition_retry = 5;
           on-timeout = "${lib.getExe away} off";
           on-resume = "${lib.getExe away} on";
+        }
+        {
+          timeout = 60;
+          on-timeout = setHint "Idle" true;
+          on-resume = setHint "Idle" false;
         }
         {
           timeout = 600;

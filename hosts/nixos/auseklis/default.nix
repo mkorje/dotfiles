@@ -16,7 +16,10 @@
   services.compute.worker = {
     gpu.enable = true;
     criu.enable = true;
+    returnToSleep.enable = true;
   };
+
+  environment.persistence."/persist".directories = [ "/var/lib/compute-power" ];
 
   nix.settings.secret-key-files = [ "/persist/compute/keys/signing" ];
 
