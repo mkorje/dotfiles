@@ -18,16 +18,18 @@
       };
     };
     extraPackages = with pkgs; [
+      asm-lsp
       bash-language-server
-      clang-tools
+      llvmPackages_latest.clang-tools
       # cmake-language-server
       fish-lsp
       google-java-format
       harper
       jdt-language-server
-      lldb
+      llvmPackages_latest.lldb
       marksman
       nil
+      nixd
       nixfmt
       prettier
       vscode-json-languageserver
@@ -35,12 +37,11 @@
       rust-analyzer
       shfmt
       swi-prolog
+      tex-fmt
       texlab
       tinymist
       tombi
       typstyle
-      vale
-      vale-ls
       yaml-language-server
 
       # Python
@@ -174,6 +175,14 @@
         }
         {
           name = "latex";
+          auto-format = true;
+          formatter = {
+            command = "tex-fmt";
+            args = [
+              "--stdin"
+              "--nowrap"
+            ];
+          };
           language-servers = [
             "texlab"
             "harper-ls"
