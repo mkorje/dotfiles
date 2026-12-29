@@ -1,9 +1,7 @@
 { pkgs, ... }:
 
 {
-  home.packages = with pkgs; [
-    gnome-text-editor
-  ];
+  home.packages = with pkgs; [ gnome-text-editor ];
 
   programs.helix = {
     enable = true;
@@ -31,12 +29,15 @@
       marksman
       nil
       nixfmt
+      prettier
       vscode-json-languageserver
+      rumdl
       rust-analyzer
+      shfmt
       swi-prolog
-      taplo
       texlab
       tinymist
+      tombi
       typstyle
       vale
       vale-ls
@@ -68,7 +69,13 @@
         {
           name = "nix";
           auto-format = true;
-          formatter.command = "nixfmt";
+          formatter = {
+            command = "nixfmt";
+            args = [
+              "--strict"
+              "-"
+            ];
+          };
         }
         {
           name = "python";
@@ -113,11 +120,47 @@
           name = "toml";
           auto-format = true;
           formatter = {
-            command = "taplo";
+            command = "tombi";
             args = [
-              "fmt"
+              "format"
+              "--offline"
               "-"
             ];
+          };
+        }
+        {
+          name = "markdown";
+          auto-format = true;
+          formatter = {
+            command = "rumdl";
+            args = [
+              "fmt"
+              "--no-cache"
+              "--unfixable"
+              "MD001,MD014,MD025,MD026,MD040"
+              "-"
+            ];
+          };
+        }
+        {
+          name = "yaml";
+          auto-format = true;
+          formatter = {
+            command = "prettier";
+            args = [
+              "--parser"
+              "yaml"
+              "--stdin-filepath"
+              "%{buffer_name}"
+            ];
+          };
+        }
+        {
+          name = "bash";
+          auto-format = true;
+          formatter = {
+            command = "shfmt";
+            args = [ "-" ];
           };
         }
         {
