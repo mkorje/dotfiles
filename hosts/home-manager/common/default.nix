@@ -88,7 +88,6 @@
 
     # anki
 
-    filen-cli
     filen-desktop
 
     simplex-chat-desktop

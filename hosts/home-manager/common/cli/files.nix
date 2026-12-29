@@ -5,9 +5,7 @@
     wget
 
     # Archives
-    zip
-    unzip
-    p7zip
+    _7zz
     ouch
 
     # Images
