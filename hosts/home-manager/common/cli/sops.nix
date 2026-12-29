@@ -1,5 +1,3 @@
 { pkgs, ... }:
 
-{
-  home.packages = with pkgs; [ sops ];
-}
+{ home.packages = with pkgs; [ sops ]; }
