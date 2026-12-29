@@ -60,6 +60,7 @@
   };
   settings.formatter.yamllint.options = [ "--strict" ];
   programs.actionlint.enable = true;
+  programs.zizmor.enable = true;
 
   programs.oxipng.enable = true;
 }
