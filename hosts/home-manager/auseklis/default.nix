@@ -96,6 +96,8 @@ in
     ];
   };
 
+  programs.compute.notifications.enable = true;
+
   programs.hyprlock.enable = true;
 
   services.hypridle = {
