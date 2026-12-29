@@ -11,7 +11,12 @@
     enable = true;
     hidden = true;
     configFile = toString (
-      (pkgs.formats.toml { }).generate "typos.toml" { default.extend-words.cpy = "cpy"; }
+      (pkgs.formats.toml { }).generate "typos.toml" {
+        default = {
+          extend-words.cpy = "cpy";
+          extend-ignore-re = [ "age1(tag)?pq1[a-z0-9]+" ];
+        };
+      }
     );
   };
 
