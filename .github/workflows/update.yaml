@@ -3,12 +3,15 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "22 1 * * 1,4"
+permissions:
+  contents: read
 jobs:
   update-flake-lock:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           sparse-checkout: |
             flake.nix
             flake.lock
@@ -38,7 +41,8 @@ jobs:
           sign-commits: true
           gpg-private-key: ${{ secrets.MKORJE_BOT_GPG_PRIVATE_KEY }}
           gpg-passphrase: ${{ secrets.MKORJE_BOT_GPG_PASSPHRASE }}
-      - run: gh pr merge --auto -s ${{ steps.update.outputs.pull-request-number }}
+      - run: gh pr merge --auto -s "$PR_NUMBER"
         if: ${{ steps.update.outputs.pull-request-operation == 'created' }}
         env:
           GH_TOKEN: ${{ secrets.MKORJE_BOT_GH_TOKEN }}
+          PR_NUMBER: ${{ steps.update.outputs.pull-request-number }}
