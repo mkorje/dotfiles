@@ -62,11 +62,6 @@
           priority=1
         }
         network={
-          ssid="TeamSAM"
-          key_mgmt=WPA-PSK FT-PSK
-          psk=ext:TeamSAM
-        }
-        network={
           ssid="eduroam"
           key_mgmt=WPA-EAP WPA-EAP-SHA256
           eap=PEAP
