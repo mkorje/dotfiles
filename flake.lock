@@ -56,11 +56,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798524119,
-        "narHash": "sha256-I0SUHTKoWm2NGukBy2vgM+X6p4ibk6McvoZPOLZOsaU=",
+        "lastModified": 1798689995,
+        "narHash": "sha256-L5qPWryCQ6Nu81Z3SdBwLczduIFExwiqs2mLQ8215gM=",
         "owner": "mkorje",
         "repo": "compute",
-        "rev": "d4da10f3481fad4e411cf7bb7495a7cf0266fa32",
+        "rev": "7f20411627a7458da563045114b3ca2efbf50b38",
         "type": "github"
       },
       "original": {
