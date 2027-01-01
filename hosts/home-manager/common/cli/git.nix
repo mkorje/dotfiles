@@ -20,6 +20,8 @@
     };
   };
 
+  programs.gh.enable = true;
+
   # use `git diff --no-ext-diff` to do patches!
   # try out delta & diff-so-fancy
   programs.difftastic = {
